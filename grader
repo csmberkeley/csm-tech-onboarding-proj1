@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""
+Onboarding autograder entry point.
+
+    python3 grader            # grade everything
+    python3 grader -q 3       # grade one problem
+    python3 grader --help     # all options
+
+The implementation lives in onboarding/autograder/.
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "onboarding"))
+
+from autograder.main import main  # noqa: E402  pylint: disable=wrong-import-position
+
+sys.exit(main())

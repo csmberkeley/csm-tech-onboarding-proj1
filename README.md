@@ -1,8 +1,59 @@
-# CSM Web Applications
+# CSM Tech Onboarding · Project 1: Waitlists
 
-This repository contains webapps that help support the infrastructure of CSM. Currently, it only holds Scheduler (our section signup and attendance system), but more are on the way.
+Welcome to CSM Tech! 👋 This repository is an **onboarding project** built on top of
+[`csm_web`](https://github.com/csmberkeley/csm_web), the real codebase behind Scheduler (our
+section sign-up and attendance system).
 
-If you're unfamiliar with CSM and/or its web applications, check out [this repository's releases](https://github.com/csmberkeley/csm_web/releases) for a peek at what our web applications look like and what we've been working on lately.
+A few pieces of the **section waitlist** feature have been removed. Your job is to put them back,
+working through the whole stack:
+
+| Phase        | You'll learn                                  | Where                         |
+| ------------ | --------------------------------------------- | ----------------------------- |
+| 0 · Setup    | Docker, git branches                          | your terminal                 |
+| 1 · Models   | Django models & the ORM                       | `csm_web/scheduler/models.py` |
+| 2 · API      | Django REST Framework endpoints, transactions | `csm_web/scheduler/views/`    |
+| 3 · Frontend | React, TypeScript, React Query                | `csm_web/frontend/src/`       |
+| 4 · Ship it  | commits, pushing, pull requests               | GitHub                        |
+
+## 👉 Start here: [the project spec](onboarding/SPEC.md)
+
+The spec explains the feature, lists every problem, and gives hints. Read it top to bottom before
+writing code.
+
+## Quick start
+
+```bash
+git clone https://github.com/csmberkeley/csm-tech-onboarding-proj1.git
+cd csm-tech-onboarding-proj1
+git switch -c onboarding/<your-name>   # never work on main!
+./setup.sh                             # first time only; see "Installing" below
+docker compose up -d                   # start Django, Postgres, and the frontend build
+python3 grader                         # run the autograder
+```
+
+## The autograder
+
+Check your work with one command from the repo root:
+
+```bash
+python3 grader             # grade every problem
+python3 grader -q 3        # grade just Problem 3
+python3 grader -v          # show full output for every failing test
+python3 grader --list      # list problems, points, and files
+python3 grader --local     # run backend tests in your local venv instead of Docker
+```
+
+Backend (pytest) tests run inside the `django` container, so make sure `docker compose up -d` is
+running. Frontend (Jest) tests run locally and need `npm ci`, which `setup.sh` does for you. The
+grader's source is in [`onboarding/autograder/`](onboarding/autograder/), and the tests it runs
+are listed in the spec.
+
+---
+
+The rest of this README is the standard `csm_web` developer guide. You'll need the
+**Installing** and **Running** sections to get set up.
+
+If you're unfamiliar with CSM and/or its web applications, check out [`csm_web`'s releases](https://github.com/csmberkeley/csm_web/releases) for a peek at what our web applications look like and what we've been working on lately.
 
 ## Installing
 
@@ -10,7 +61,7 @@ If you're unfamiliar with CSM and/or its web applications, check out [this repos
 
 We don't know what specific minimum version you would need for any of the following software, but the most recent version of any of the below should work.
 
-- Python 3.9.13
+- Python 3.12.4 (the exact version is in `runtime.txt`)
   - It is recommended that you use a python version manager like [`pyenv`](https://github.com/pyenv/pyenv) or [`asdf`](https://asdf-vm.com) (with [`asdf-python`](https://github.com/asdf-community/asdf-python)), so that you can use a consistent python version for `csm_web`, and another python version for your other projects.
 - [`poetry`](https://python-poetry.org/docs/#installation)
   - We use poetry to manage python dependencies; this should be installed _outside_ of a virtual environment.
@@ -61,6 +112,12 @@ Any changes will automatically reload the server in the docker containers, but y
 During development, you should use the virtual environment as much as possible---while Docker makes this less necessary, your choice of editor may require the dependencies in the virtual environment. To activate the virtual environment, you can use `poetry shell` (this will start a new nested shell instance), or you can use `source .venv/bin/activate` (more generally, `source $(poetry env info --path)/bin/activate`).
 
 ## Troubleshooting
+
+### Autograder
+
+- **`Could not find a way to run the backend tests`**: start Docker Desktop, then run `docker compose up -d`, and check that `docker compose ps` lists `django` as running.
+- **`node_modules is missing`**: run `npm ci` from the repo root.
+- **A test "took longer than 10s"**: you probably have an infinite loop. See the spec's troubleshooting appendix.
 
 ### `setup.sh` Errors
 
@@ -131,4 +188,3 @@ could not connect to server: Connection refused
 ```
 
 Your PostgreSQL server is likely not running. On MacOS, run `brew services start postgres` before invoking `runserver` again; on Unix, run `sudo service postgresql restart` before invoking `runserver` again.
-# csm-tech-onboarding-proj1

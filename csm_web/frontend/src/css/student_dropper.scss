@@ -1,0 +1,49 @@
+@use "base/variables" as *;
+
+.student-dropper {
+  /// center x icon
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /// strikethrough name if the modal is visible
+  &.ban-prompt-visible + .student-info {
+    color: #cecece;
+    text-decoration: line-through;
+  }
+}
+
+.student-dropper-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 90%;
+  margin: auto 0;
+}
+
+.student-dropper-head-item {
+  text-align: center;
+}
+
+.student-dropper-checkbox-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.student-dropper-checkbox-label {
+  // padding-top: 20px;
+  margin-left: 8px;
+
+  // color: #646464;
+  font-size: 16px;
+}
+
+.student-dropper-submit-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}

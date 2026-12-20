@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "baseUrl": "../node_modules",
+    "types": ["cypress", "cypress-pipe"],
+    "target": "es2019"
+  },
+  "include": ["**/*.*"]
+}
