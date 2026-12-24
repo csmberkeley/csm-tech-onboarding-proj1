@@ -34,11 +34,11 @@ point, so take your time.
 
 ## Logistics
 
-|                |                                                                                            |
-| -------------- | ------------------------------------------------------------------------------------------ |
-| **Points**     | 21 total (shown next to each problem)                                                      |
-| **Submission** | A pull request from your `onboarding/<your-name>` branch (see [Phase 4](#phase-4-ship-it)) |
-| **Help**       | Ask in the tech channel or ping your onboarding lead. Asking early is encouraged!          |
+|                |                                                                                        |
+| -------------- | -------------------------------------------------------------------------------------- |
+| **Points**     | 21 total (shown next to each problem)                                                  |
+| **Submission** | A pull request in **your private copy** of this repo (see [Phase 4](#phase-4-ship-it)) |
+| **Help**       | Ask in the tech channel or ping your onboarding lead. Asking early is encouraged!      |
 
 ### The autograder
 
@@ -98,23 +98,40 @@ and 3. Work through them **in order**. If a later problem fails, re-run the earl
 
 ### Problem 0: Git, set up your branch (1 pt)
 
-1. Follow the **Installing** section of the [README](../README.md) to install the requirements
+1. **Make your own private copy of this repo.** This repo is a GitHub _template_: you don't
+   push to it, you copy it.
+
+   1. On the [project repo](https://github.com/csmberkeley/csm-tech-onboarding-proj1), click
+      **Use this template → Create a new repository**.
+   2. Set the owner to **your own GitHub account**, name it `csm-tech-onboarding-proj1`, and
+      choose **Private**. Please keep it private so future members can't see your solutions.
+   3. In your new repo, go to **Settings → Collaborators** and invite your onboarding lead. They
+      review your PR, so they need access.
+   4. Clone **your** copy (not the csmberkeley one):
+
+      ```bash
+      git clone https://github.com/<your-github-username>/csm-tech-onboarding-proj1.git
+      cd csm-tech-onboarding-proj1
+      ```
+
+2. Follow the **Installing** section of the [README](../README.md) to install the requirements
    and run `./setup.sh`.
 
-2. Make sure git knows who you are (use the email tied to your GitHub account):
+3. Make sure git knows who you are (use the email tied to your GitHub account):
 
    ```bash
    git config --global user.name "Oski Bear"
    git config --global user.email "oski@berkeley.edu"
    ```
 
-3. **Never work directly on `main`.** Create a branch for your work:
+4. **Never work directly on `main`**, even in your own repo. On the team, `main` is what's
+   deployed, and every change goes through a branch and a PR. Get in the habit now:
 
    ```bash
    git switch -c onboarding/<your-name>     # e.g. onboarding/oski
    ```
 
-4. Start the app and check that it runs:
+5. Start the app and check that it runs:
 
    ```bash
    docker compose up -d
@@ -128,7 +145,7 @@ and 3. Work through them **in order**. If a later problem fails, re-run the earl
    > The app is **partially broken** right now because the waitlist code is missing. That's
    > expected. You're about to fix it.
 
-5. Check your setup:
+6. Check your setup:
 
    ```bash
    python3 grader -q 0
@@ -437,16 +454,20 @@ Real work at CSM Tech goes through pull requests. Let's do one.
    ```bash
    git push -u origin HEAD
    ```
-4. Open a pull request into `main` (`gh pr create` or on github.com). In the description:
+4. Open a pull request from your branch into **your own repo's** `main` (`gh pr create` or on
+   github.com). In the description:
    - A one-paragraph summary of how the waitlist works, in your own words
    - The trickiest bug you hit and how you found it
    - One thing in the codebase you found confusing or would improve
-5. Request a review from your onboarding lead. **Don't merge it.** This repo's `main` stays a
-   skeleton for the next person.
-6. Run the final check:
+5. Request a review from your onboarding lead (you invited them as a collaborator in
+   Problem 0) and post the PR link in the tech channel.
+6. Run the final check **while the PR is still open**:
    ```bash
    python3 grader -q 11
    ```
+7. Address your lead's comments by pushing more commits to the same branch. The PR updates
+   on its own. **Don't merge until your lead approves.** After that, merging into your own
+   `main` is up to you.
 
 You need at least **3 commits** on your branch, a clean working tree, and everything pushed. If
 the [GitHub CLI](https://cli.github.com) (`gh`) is installed and logged in, the grader also
@@ -454,9 +475,10 @@ checks that your PR exists.
 
 ### Extra (ungraded)
 
-- **Merge conflict drill.** Ask your lead to push a small change to `main` that touches a file
-  you edited. Then run `git fetch && git rebase origin/main`, resolve the conflict, and
-  `git push --force-with-lease`. You'll do this a lot.
+- **Merge conflict drill.** Ask your lead to push a small change to **your repo's** `main` that
+  touches a file you edited. As a collaborator, they can. (Or do it yourself: edit that file
+  on `main` with GitHub's web editor.) Then run `git fetch && git rebase origin/main`, resolve
+  the conflict, and `git push --force-with-lease`. You'll do this a lot.
 - **Write a test.** Add a test to `test_waitlisted_student.py` for a case nobody covered.
   For example: what happens when a coordinator lowers `waitlist_capacity` below the current
   waitlist size?

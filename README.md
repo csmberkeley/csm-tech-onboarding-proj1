@@ -22,8 +22,18 @@ writing code.
 
 ## Quick start
 
+This repo is a **template**. Don't clone it directly. Make your own private copy:
+
+1. On [the repo's GitHub page](https://github.com/csmberkeley/csm-tech-onboarding-proj1), click
+   **Use this template → Create a new repository**.
+2. Set the owner to **your own GitHub account**, name it `csm-tech-onboarding-proj1`, and choose
+   **Private**.
+3. In your new repo, go to **Settings → Collaborators** and invite your onboarding lead.
+
+Then:
+
 ```bash
-git clone https://github.com/csmberkeley/csm-tech-onboarding-proj1.git
+git clone https://github.com/<your-github-username>/csm-tech-onboarding-proj1.git
 cd csm-tech-onboarding-proj1
 git switch -c onboarding/<your-name>   # never work on main!
 ./setup.sh                             # first time only; see "Installing" below
